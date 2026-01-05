@@ -176,9 +176,12 @@ function filterProducts(cat) {
   if (input) input.value = "";
 
   document.querySelectorAll(".filter-btn").forEach((b) => {
-    b.classList.remove("active-filter");
+    b.classList.remove("bg-primary", "text-white", "hover:bg-primary-dark");
+    b.classList.add("bg-gray-200", "text-gray-800", "hover:bg-gray-300");
+
     if (b.dataset.cat === cat) {
-      b.classList.add("active-filter");
+      b.classList.remove("bg-gray-200", "text-gray-800", "hover:bg-gray-300");
+      b.classList.add("bg-primary", "text-white", "hover:bg-primary-dark");
     }
   });
 
