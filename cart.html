@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>متجري - السلة</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Tajawal", "sans-serif"],
+            },
+            colors: {
+              primary: "#2563eb",
+              "primary-dark": "#1d4ed8",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-slate-50 text-gray-800 flex flex-col min-h-screen">
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+      <div
+        class="container mx-auto px-4 flex justify-between items-center py-4"
+      >
+        <a
+          href="index.html"
+          class="text-2xl font-bold text-primary flex items-center gap-2"
+        >
+          <i class="fas fa-shopping-bag"></i> متجري
+        </a>
+        <div class="hidden md:flex gap-6 font-medium">
+          <a href="index.html" class="hover:text-primary transition"
+            >الرئيسية</a
+          >
+          <a href="products.html" class="hover:text-primary transition"
+            >المنتجات</a
+          >
+          <a href="contactus.html" class="hover:text-primary transition"
+            >اتصل بنا</a
+          >
+        </div>
+        <a href="cart.html" class="relative text-xl text-primary">
+          <i class="fas fa-shopping-cart"></i>
+          <span
+            id="cart-count"
+            class="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center"
+            >0</span
+          >
+        </a>
+      </div>
+      <div
+        class="md:hidden flex justify-center gap-4 py-2 border-t bg-gray-50 text-sm"
+      >
+        <a href="index.html">الرئيسية</a>
+        <a href="products.html">المنتجات</a>
+        <a href="contactus.html">اتصل</a>
+      </div>
+    </nav>
+
+    <main class="py-12">
+      <div class="container mx-auto px-4 max-w-4xl">
+        <h2 class="text-3xl font-bold text-right mb-6">سلة التسوق</h2>
+        <div
+          id="cart-items"
+          class="bg-white rounded-lg p-4 mb-6 min-h-[200px] shadow-md"
+        ></div>
+
+        <div
+          class="bg-white p-6 rounded-lg shadow-md flex justify-between items-center"
+        >
+          <div>
+            <p class="text-gray-500">المجموع الكلي</p>
+            <p id="cart-total" class="text-primary font-bold text-xl">0 ج.م</p>
+          </div>
+          <button
+            onclick="checkout()"
+            class="bg-green-500 text-white px-8 py-3 rounded-lg font-bold hover:bg-green-600 transition"
+          >
+            إتمام الشراء
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8 mt-auto">
+      <div class="container mx-auto px-4">
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-right"
+        >
+          <div>
+            <h4 class="text-xl font-bold mb-4">متجري</h4>
+            <p class="text-gray-400 text-sm">
+              وجهتك الأولى للتسوق الإلكتروني في الشرق الأوسط. جودة عالية وأسعار
+              منافسة.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold mb-4">روابط سريعة</h4>
+            <ul class="text-gray-400 text-sm space-y-2">
+              <li>
+                <a href="index.html" class="hover:text-white transition"
+                  >الرئيسية</a
+                >
+              </li>
+              <li>
+                <a href="products.html" class="hover:text-white transition"
+                  >المنتجات</a
+                >
+              </li>
+              <li>
+                <a href="cart.html" class="hover:text-white transition"
+                  >سلة المشتريات</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold mb-4">تواصل معنا</h4>
+            <div class="flex justify-center md:justify-start gap-4 text-2xl">
+              <a href="#" class="hover:text-blue-400 transition"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a href="#" class="hover:text-pink-500 transition"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="hover:text-blue-300 transition"
+                ><i class="fab fa-twitter"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-700 mt-8 pt-4 text-center text-gray-500 text-sm"
+        >
+          &copy; 2024 متجري. جميع الحقوق محفوظة.
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

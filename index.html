@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>متجري - الرئيسية</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Tajawal", "sans-serif"],
+            },
+            colors: {
+              primary: "#2563eb",
+              "primary-dark": "#1d4ed8",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .hero-overlay {
+        background-image: url("https://www.transparenttextures.com/patterns/cubes.png");
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-gray-800 flex flex-col min-h-screen">
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+      <div
+        class="container mx-auto px-4 flex justify-between items-center py-4"
+      >
+        <a
+          href="index.html"
+          class="text-2xl font-bold text-primary flex items-center gap-2"
+        >
+          <i class="fas fa-shopping-bag"></i> متجري
+        </a>
+        <div class="hidden md:flex gap-6 font-medium">
+          <a href="index.html" class="text-primary">الرئيسية</a>
+          <a href="products.html" class="hover:text-primary transition"
+            >المنتجات</a
+          >
+          <a href="contactus.html" class="hover:text-primary transition"
+            >اتصل بنا</a
+          >
+        </div>
+        <a
+          href="cart.html"
+          class="relative text-xl hover:text-primary transition"
+        >
+          <i class="fas fa-shopping-cart"></i>
+          <span
+            id="cart-count"
+            class="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center"
+            >0</span
+          >
+        </a>
+      </div>
+      <div
+        class="md:hidden flex justify-center gap-4 py-2 border-t bg-gray-50 text-sm"
+      >
+        <a href="index.html" class="text-primary font-bold">الرئيسية</a>
+        <a href="products.html">المنتجات</a>
+        <a href="contactus.html">اتصل</a>
+      </div>
+    </nav>
+
+    <main>
+      <section
+        class="bg-primary text-white py-20 text-center relative overflow-hidden"
+      >
+        <div class="relative z-10 container mx-auto px-4">
+          <h1 class="text-4xl md:text-6xl font-bold mb-4">
+            أهلاً بك في عالم التسوق
+          </h1>
+          <p class="text-xl opacity-90 mb-8">
+            أفضل المنتجات العصرية بين يديك الآن بأسعار منافسة
+          </p>
+          <a
+            href="products.html"
+            class="inline-block px-8 py-3 rounded-full font-bold bg-white text-primary shadow hover:bg-gray-100 transition"
+            >تسوق الآن</a
+          >
+        </div>
+        <div class="hero-overlay absolute inset-0 opacity-10"></div>
+      </section>
+
+      <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div
+              class="p-6 border border-gray-200 rounded-lg hover:border-primary transition duration-300"
+            >
+              <i class="fas fa-shipping-fast text-4xl text-primary mb-4"></i>
+              <h3 class="text-xl font-bold mb-2">شحن سريع</h3>
+              <p class="text-gray-500">توصيل لجميع المحافظات خلال 48 ساعة</p>
+            </div>
+            <div
+              class="p-6 border border-gray-200 rounded-lg hover:border-primary transition duration-300"
+            >
+              <i class="fas fa-headset text-4xl text-primary mb-4"></i>
+              <h3 class="text-xl font-bold mb-2">دعم فني</h3>
+              <p class="text-gray-500">فريقنا جاهز لخدمتكم على مدار الساعة</p>
+            </div>
+            <div
+              class="p-6 border border-gray-200 rounded-lg hover:border-primary transition duration-300"
+            >
+              <i class="fas fa-undo text-4xl text-primary mb-4"></i>
+              <h3 class="text-xl font-bold mb-2">استرجاع مجاني</h3>
+              <p class="text-gray-500">ضمان استعادة الاموال خلال 14 يوم</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-12">
+        <div class="container mx-auto px-4">
+          <h2 class="text-3xl font-bold text-center mb-8">تسوق حسب القسم</h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <a
+              href="products.html?cat=electronics"
+              class="group relative h-40 rounded-xl overflow-hidden block"
+            >
+              <img
+                src="images/elctronics.jpg"
+                alt="إلكترونيات"
+                class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-black/40 flex items-center justify-center"
+              >
+                <span class="text-white font-bold text-xl">إلكترونيات</span>
+              </div>
+            </a>
+            <a
+              href="products.html?cat=fashion"
+              class="group relative h-40 rounded-xl overflow-hidden block"
+            >
+              <img
+                src="images/clothes.jpg"
+                alt="أزياء"
+                class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-black/40 flex items-center justify-center"
+              >
+                <span class="text-white font-bold text-xl">أزياء</span>
+              </div>
+            </a>
+            <a
+              href="products.html?cat=watches"
+              class="group relative h-40 rounded-xl overflow-hidden block"
+            >
+              <img
+                src="images/watches.jpg"
+                alt="ساعات"
+                class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-black/40 flex items-center justify-center"
+              >
+                <span class="text-white font-bold text-xl">ساعات</span>
+              </div>
+            </a>
+            <a
+              href="products.html?cat=shoes"
+              class="group relative h-40 rounded-xl overflow-hidden block"
+            >
+              <img
+                src="images/shoes.jpg"
+                alt="أحذية"
+                class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-black/40 flex items-center justify-center"
+              >
+                <span class="text-white font-bold text-xl">أحذية</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+          <h2 class="text-3xl font-bold text-center mb-8">الأكثر مبيعاً</h2>
+          <div
+            id="featured-products"
+            class="grid grid-cols-2 md:grid-cols-4 gap-6"
+          ></div>
+        </div>
+      </section>
+
+      <section
+        class="my-8 py-16 bg-gradient-to-l from-blue-800 to-primary text-white"
+      >
+        <div
+          class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-right"
+        >
+          <div class="md:w-1/2">
+            <span
+              class="bg-yellow-400 text-blue-900 px-3 py-1 rounded-full text-sm font-bold inline-block mb-4"
+              >عرض محدود</span
+            >
+            <h2 class="text-4xl font-bold mb-4">
+              خصم 50% على الأحذية الرياضية
+            </h2>
+            <p class="text-lg opacity-90 mb-6">
+              احصل على أحدث تشكيلة من الأحذية الرياضية بأسعار لا تقبل المنافسة
+              لفترة محدودة فقط.
+            </p>
+            <a
+              href="products.html?cat=shoes"
+              class="inline-block px-8 py-3 rounded-full font-bold bg-white text-primary hover:bg-gray-100 transition"
+              >تسوق العرض</a
+            >
+          </div>
+          <div class="md:w-1/3">
+            <img
+              src="images/shoes.jpg"
+              alt="حذاء رياضي"
+              class="rounded-xl shadow-lg -rotate-12 hover:rotate-0 transition duration-500 max-w-[300px] mx-auto"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="py-12">
+        <div class="container mx-auto px-4">
+          <h2 class="text-3xl font-bold text-center mb-8">ماذا يقول عملاؤنا</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-xl shadow-md">
+              <div class="flex items-center mb-4">
+                <img
+                  src="images/person.jpg"
+                  alt="عميل"
+                  class="w-12 h-12 rounded-full ms-4"
+                />
+                <div>
+                  <h4 class="font-bold">أحمد محمد</h4>
+                  <div class="text-yellow-400 text-sm">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i
+                    ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                    ><i class="fas fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-600">
+                "تجربة تسوق ممتازة، المنتجات وصلت في الموعد المحدد وبجودة عالية
+                جداً. أنصح بالتعامل معهم."
+              </p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md">
+              <div class="flex items-center mb-4">
+                <img
+                  src="images/person.jpg"
+                  alt="عميل"
+                  class="w-12 h-12 rounded-full ms-4"
+                />
+                <div>
+                  <h4 class="font-bold">محمد علي</h4>
+                  <div class="text-yellow-400 text-sm">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i
+                    ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                    ><i class="fas fa-star-half-alt"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-600">
+                "أفضل موقع لشراء الإلكترونيات، الأسعار منافسة جداً والدعم الفني
+                متعاون لأبعد الحدود."
+              </p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md">
+              <div class="flex items-center mb-4">
+                <img
+                  src="images/person.jpg"
+                  alt="عميل"
+                  class="w-12 h-12 rounded-full ms-4"
+                />
+                <div>
+                  <h4 class="font-bold">خالد عمر</h4>
+                  <div class="text-yellow-400 text-sm">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i
+                    ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                    ><i class="fas fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-600">
+                "التغليف ممتاز وسرعة التوصيل أبهرتني. شكراً لكم على هذه
+                الاحترافية."
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-16 bg-blue-900 text-white text-center">
+        <div class="container mx-auto px-4">
+          <h2 class="text-3xl font-bold mb-2">انضم لقائمتنا البريدية</h2>
+          <p class="mb-6 opacity-80">
+            احصل على أحدث العروض والخصومات مباشرة إلى بريدك الإلكتروني
+          </p>
+          <div class="flex max-w-md mx-auto">
+            <input
+              type="email"
+              placeholder="أدخل بريدك الإلكتروني"
+              class="w-full px-4 py-3 rounded-r-lg text-gray-800 outline-none"
+            />
+            <button
+              class="bg-yellow-400 text-blue-900 font-bold px-6 py-3 rounded-l-lg hover:bg-yellow-300"
+            >
+              اشتراك
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8 mt-auto">
+      <div class="container mx-auto px-4">
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-right"
+        >
+          <div>
+            <h4 class="text-xl font-bold mb-4">متجري</h4>
+            <p class="text-gray-400 text-sm">
+              وجهتك الأولى للتسوق الإلكتروني في الشرق الأوسط. جودة عالية وأسعار
+              منافسة.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold mb-4">روابط سريعة</h4>
+            <ul class="text-gray-400 text-sm space-y-2">
+              <li>
+                <a href="index.html" class="hover:text-white transition"
+                  >الرئيسية</a
+                >
+              </li>
+              <li>
+                <a href="products.html" class="hover:text-white transition"
+                  >المنتجات</a
+                >
+              </li>
+              <li>
+                <a href="cart.html" class="hover:text-white transition"
+                  >سلة المشتريات</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold mb-4">تواصل معنا</h4>
+            <div class="flex justify-center md:justify-start gap-4 text-2xl">
+              <a href="#" class="hover:text-blue-400 transition"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a href="#" class="hover:text-pink-500 transition"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="hover:text-blue-300 transition"
+                ><i class="fab fa-twitter"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-700 mt-8 pt-4 text-center text-gray-500 text-sm"
+        >
+          &copy; 2024 متجري. جميع الحقوق محفوظة.
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

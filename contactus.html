@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>متجري - اتصل بنا</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Tajawal", "sans-serif"],
+            },
+            colors: {
+              primary: "#2563eb",
+              "primary-dark": "#1d4ed8",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-slate-50 text-gray-800 flex flex-col min-h-screen">
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+      <div
+        class="container mx-auto px-4 flex justify-between items-center py-4"
+      >
+        <a
+          href="index.html"
+          class="text-2xl font-bold text-primary flex items-center gap-2"
+        >
+          <i class="fas fa-shopping-bag"></i> متجري
+        </a>
+        <div class="hidden md:flex gap-6 font-medium">
+          <a href="index.html" class="hover:text-primary transition"
+            >الرئيسية</a
+          >
+          <a href="products.html" class="hover:text-primary transition"
+            >المنتجات</a
+          >
+          <a href="contactus.html" class="text-primary">اتصل بنا</a>
+        </div>
+        <a
+          href="cart.html"
+          class="relative text-xl hover:text-primary transition"
+        >
+          <i class="fas fa-shopping-cart"></i>
+          <span
+            id="cart-count"
+            class="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center"
+            >0</span
+          >
+        </a>
+      </div>
+      <div
+        class="md:hidden flex justify-center gap-4 py-2 border-t bg-gray-50 text-sm"
+      >
+        <a href="index.html">الرئيسية</a>
+        <a href="products.html">المنتجات</a>
+        <a href="contactus.html" class="text-primary font-bold">اتصل</a>
+      </div>
+    </nav>
+
+    <main class="py-12">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div class="bg-white p-8 rounded-xl shadow-md">
+            <h2 class="text-3xl font-bold text-primary mb-8 text-center">
+              تواصل معنا
+            </h2>
+            <form
+              onsubmit="event.preventDefault(); alert('تم إرسال رسالتك بنجاح!'); window.location.href='index.html';"
+            >
+              <div class="mb-4">
+                <label class="block mb-2 font-medium">الاسم الكامل</label>
+                <input
+                  type="text"
+                  required
+                  class="w-full px-4 py-2 border border-gray-200 rounded-lg bg-gray-50 outline-none focus:border-primary transition"
+                />
+              </div>
+              <div class="mb-4">
+                <label class="block mb-2 font-medium">البريد الإلكتروني</label>
+                <input
+                  type="email"
+                  required
+                  class="w-full px-4 py-2 border border-gray-200 rounded-lg bg-gray-50 outline-none focus:border-primary transition"
+                />
+              </div>
+              <div class="mb-4">
+                <label class="block mb-2 font-medium">الرسالة</label>
+                <textarea
+                  rows="4"
+                  required
+                  class="w-full px-4 py-2 border border-gray-200 rounded-lg bg-gray-50 outline-none focus:border-primary transition"
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="w-full bg-primary text-white py-3 rounded-lg font-bold hover:bg-primary-dark transition"
+              >
+                إرسال
+              </button>
+            </form>
+          </div>
+
+          <div>
+            <h3
+              class="text-2xl font-bold text-right border-b-2 border-gray-200 pb-2 mb-6"
+            >
+              الأسئلة الشائعة
+            </h3>
+            <div class="space-y-4">
+              <details class="bg-white rounded-lg shadow-sm group">
+                <summary
+                  class="p-4 cursor-pointer font-bold flex justify-between items-center list-none"
+                >
+                  ما هي مدة التوصيل؟
+                  <i
+                    class="fas fa-chevron-down transition-transform group-open:rotate-180"
+                  ></i>
+                </summary>
+                <p
+                  class="px-4 pb-4 pt-2 border-t border-gray-100 text-sm text-gray-600"
+                >
+                  يستغرق التوصيل عادةً من 2 إلى 4 أيام عمل داخل المدن الرئيسية،
+                  ومن 3 إلى 7 أيام في المناطق النائية.
+                </p>
+              </details>
+              <details class="bg-white rounded-lg shadow-sm group">
+                <summary
+                  class="p-4 cursor-pointer font-bold flex justify-between items-center list-none"
+                >
+                  هل يمكنني ارجاع المنتج؟
+                  <i
+                    class="fas fa-chevron-down transition-transform group-open:rotate-180"
+                  ></i>
+                </summary>
+                <p
+                  class="px-4 pb-4 pt-2 border-t border-gray-100 text-sm text-gray-600"
+                >
+                  نعم، يمكنك إرجاع المنتج خلال 14 يوم من تاريخ الاستلام بشرط أن
+                  يكون في حالته الأصلية وغير مستخدم.
+                </p>
+              </details>
+              <details class="bg-white rounded-lg shadow-sm group">
+                <summary
+                  class="p-4 cursor-pointer font-bold flex justify-between items-center list-none"
+                >
+                  ما هي طرق الدفع المتاحة؟
+                  <i
+                    class="fas fa-chevron-down transition-transform group-open:rotate-180"
+                  ></i>
+                </summary>
+                <p
+                  class="px-4 pb-4 pt-2 border-t border-gray-100 text-sm text-gray-600"
+                >
+                  نقبل الدفع عند الاستلام، البطاقات الائتمانية (فيزا/ماستركارد)،
+                  والمحافظ الإلكترونية.
+                </p>
+              </details>
+              <details class="bg-white rounded-lg shadow-sm group">
+                <summary
+                  class="p-4 cursor-pointer font-bold flex justify-between items-center list-none"
+                >
+                  هل المنتجات أصلية؟
+                  <i
+                    class="fas fa-chevron-down transition-transform group-open:rotate-180"
+                  ></i>
+                </summary>
+                <p
+                  class="px-4 pb-4 pt-2 border-t border-gray-100 text-sm text-gray-600"
+                >
+                  جميع منتجاتنا أصلية 100% ونضمن جودتها، ولدينا ضمان وكيل على
+                  الأجهزة الإلكترونية.
+                </p>
+              </details>
+            </div>
+
+            <div class="mt-8 bg-blue-50 p-6 rounded-xl border border-blue-100">
+              <h3 class="font-bold text-lg mb-4 text-blue-800">
+                معلومات الاتصال المباشر
+              </h3>
+              <ul class="space-y-3">
+                <li class="flex items-center">
+                  <i class="fas fa-phone text-primary ms-3 w-6"></i>
+                  <span>+20 123 456 789</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-envelope text-primary ms-3 w-6"></i>
+                  <span>support@mystore.com</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-map-marker-alt text-primary ms-3 w-6"></i>
+                  <span>القاهرة، مصر - شارع التسعين، التجمع الخامس</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8 mt-auto">
+      <div class="container mx-auto px-4">
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-right"
+        >
+          <div>
+            <h4 class="text-xl font-bold mb-4">متجري</h4>
+            <p class="text-gray-400 text-sm">
+              وجهتك الأولى للتسوق الإلكتروني في الشرق الأوسط. جودة عالية وأسعار
+              منافسة.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold mb-4">روابط سريعة</h4>
+            <ul class="text-gray-400 text-sm space-y-2">
+              <li>
+                <a href="index.html" class="hover:text-white transition"
+                  >الرئيسية</a
+                >
+              </li>
+              <li>
+                <a href="products.html" class="hover:text-white transition"
+                  >المنتجات</a
+                >
+              </li>
+              <li>
+                <a href="cart.html" class="hover:text-white transition"
+                  >سلة المشتريات</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold mb-4">تواصل معنا</h4>
+            <div class="flex justify-center md:justify-start gap-4 text-2xl">
+              <a href="#" class="hover:text-blue-400 transition"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a href="#" class="hover:text-pink-500 transition"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="hover:text-blue-300 transition"
+                ><i class="fab fa-twitter"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-700 mt-8 pt-4 text-center text-gray-500 text-sm"
+        >
+          &copy; 2024 متجري. جميع الحقوق محفوظة.
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

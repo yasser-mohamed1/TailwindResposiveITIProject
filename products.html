@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>متجري - المنتجات</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Tajawal", "sans-serif"],
+            },
+            colors: {
+              primary: "#2563eb",
+              "primary-dark": "#1d4ed8",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-slate-50 text-gray-800 flex flex-col min-h-screen">
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+      <div
+        class="container mx-auto px-4 flex justify-between items-center py-4"
+      >
+        <a
+          href="index.html"
+          class="text-2xl font-bold text-primary flex items-center gap-2"
+        >
+          <i class="fas fa-shopping-bag"></i> متجري
+        </a>
+        <div class="hidden md:flex gap-6 font-medium">
+          <a href="index.html" class="hover:text-primary transition"
+            >الرئيسية</a
+          >
+          <a href="products.html" class="text-primary">المنتجات</a>
+          <a href="contactus.html" class="hover:text-primary transition"
+            >اتصل بنا</a
+          >
+        </div>
+        <a
+          href="cart.html"
+          class="relative text-xl hover:text-primary transition"
+        >
+          <i class="fas fa-shopping-cart"></i>
+          <span
+            id="cart-count"
+            class="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center"
+            >0</span
+          >
+        </a>
+      </div>
+      <div
+        class="md:hidden flex justify-center gap-4 py-2 border-t bg-gray-50 text-sm"
+      >
+        <a href="index.html">الرئيسية</a>
+        <a href="products.html" class="text-primary font-bold">المنتجات</a>
+        <a href="contactus.html">اتصل</a>
+      </div>
+    </nav>
+
+    <main class="py-12">
+      <div class="container mx-auto px-4">
+        <h2
+          class="text-3xl font-bold text-right border-b border-gray-200 pb-4 mb-8"
+        >
+          كل المنتجات
+        </h2>
+
+        <div class="relative max-w-xl mx-auto mb-8">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="ابحث عن منتج..."
+            class="w-full py-3 pe-12 ps-5 border-2 border-gray-200 rounded-full outline-none focus:border-primary transition"
+          />
+          <div class="absolute top-1/2 left-4 -translate-y-1/2 text-gray-400">
+            <i class="fas fa-search"></i>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-8">
+          <button
+            onclick="filterProducts('all')"
+            class="filter-btn px-4 py-2 rounded-full bg-primary text-white hover:bg-primary-dark transition"
+            data-cat="all"
+          >
+            الكل
+          </button>
+          <button
+            onclick="filterProducts('electronics')"
+            class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-800 hover:bg-gray-300 transition"
+            data-cat="electronics"
+          >
+            إلكترونيات
+          </button>
+          <button
+            onclick="filterProducts('fashion')"
+            class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-800 hover:bg-gray-300 transition"
+            data-cat="fashion"
+          >
+            أزياء
+          </button>
+          <button
+            onclick="filterProducts('watches')"
+            class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-800 hover:bg-gray-300 transition"
+            data-cat="watches"
+          >
+            ساعات
+          </button>
+          <button
+            onclick="filterProducts('shoes')"
+            class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-800 hover:bg-gray-300 transition"
+            data-cat="shoes"
+          >
+            أحذية
+          </button>
+        </div>
+
+        <div
+          id="products-grid"
+          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6"
+        ></div>
+      </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8 mt-auto">
+      <div class="container mx-auto px-4">
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-right"
+        >
+          <div>
+            <h4 class="text-xl font-bold mb-4">متجري</h4>
+            <p class="text-gray-400 text-sm">
+              وجهتك الأولى للتسوق الإلكتروني في الشرق الأوسط. جودة عالية وأسعار
+              منافسة.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold mb-4">روابط سريعة</h4>
+            <ul class="text-gray-400 text-sm space-y-2">
+              <li>
+                <a href="index.html" class="hover:text-white transition"
+                  >الرئيسية</a
+                >
+              </li>
+              <li>
+                <a href="products.html" class="hover:text-white transition"
+                  >المنتجات</a
+                >
+              </li>
+              <li>
+                <a href="cart.html" class="hover:text-white transition"
+                  >سلة المشتريات</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold mb-4">تواصل معنا</h4>
+            <div class="flex justify-center md:justify-start gap-4 text-2xl">
+              <a href="#" class="hover:text-blue-400 transition"
+                ><i class="fab fa-facebook"></i
+              ></a>
+              <a href="#" class="hover:text-pink-500 transition"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="hover:text-blue-300 transition"
+                ><i class="fab fa-twitter"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-700 mt-8 pt-4 text-center text-gray-500 text-sm"
+        >
+          &copy; 2024 متجري. جميع الحقوق محفوظة.
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
